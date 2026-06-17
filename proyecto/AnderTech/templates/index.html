@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AndesTech — Automatización, IA & Data Science</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════ NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#inicio" class="nav-logo">
+      <span class="logo-a">A</span>ndesTech
+    </a>
+    <ul class="nav-links">
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#equipo">Equipo</a></li>
+      <li><a href="#precios">Precios</a></li>
+      <li><a href="#contacto" class="nav-cta">Contacto</a></li>
+    </ul>
+    <button class="nav-hamburger" id="hamburger" aria-label="Menu">☰</button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════ HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-content">
+    <span class="hero-badge">🇨🇱 Empresa Chilena · Tecnología de Clase Mundial</span>
+    <h1 class="hero-title">
+      Automatizamos tu empresa<br/>
+      <span class="hero-accent">con IA & Data Science</span>
+    </h1>
+    <p class="hero-sub">
+      Soporte T1, inteligencia artificial aplicada y análisis de datos para empresas que quieren crecer con tecnología de verdad.
+    </p>
+    <div class="hero-actions">
+      <a href="#servicios" class="btn-primary">Ver servicios</a>
+      <a href="#contacto" class="btn-ghost">Hablar con nosotros →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-n">+50</span><span class="stat-l">Proyectos</span></div>
+      <div class="stat-div"></div>
+      <div class="stat"><span class="stat-n">3</span><span class="stat-l">Verticales tech</span></div>
+      <div class="stat-div"></div>
+      <div class="stat"><span class="stat-n">100%</span><span class="stat-l">Remoto & Presencial</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-orb"></div>
+    <div class="hero-code">
+      <div class="code-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+      <pre class="code-body"><span class="c-kw">from</span> andestech <span class="c-kw">import</span> IA, Data, T1
+
+<span class="c-kw">class</span> <span class="c-cl">TuEmpresa</span>:
+    <span class="c-fn">def</span> crecer(self):
+        IA.automatizar(procesos)
+        Data.analizar(resultados)
+        T1.soporte(<span class="c-st">"24/7"</span>)
+        <span class="c-kw">return</span> <span class="c-st">"🚀 Listo"</span></pre>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ SERVICIOS -->
+<section class="section" id="servicios">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Lo que hacemos</span>
+      <h2>Nuestros Servicios</h2>
+      <p>Tres verticales tecnológicas integradas para transformar tu operación.</p>
+    </div>
+    <div class="cards-grid">
+      {% for s in servicios %}
+      <div class="card {% if s.destacado %}card-gold{% endif %}">
+        <span class="card-icon">{{ s.icono }}</span>
+        <h3>{{ s.titulo }}</h3>
+        <p>{{ s.descripcion }}</p>
+        {% if s.destacado %}<span class="badge-gold">⭐ Más solicitado</span>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ PROYECTOS -->
+<section class="section section-dark" id="proyectos">
+  <div class="container">
+    <div class="section-head light">
+      <span class="eyebrow gold">Portafolio</span>
+      <h2>Proyectos Realizados</h2>
+      <p>Trabajo real, código abierto. Todo en nuestro GitHub.</p>
+    </div>
+    <div class="projects-grid">
+      {% for p in proyectos %}
+      <div class="project-card">
+        <div class="project-img project-img-{{ p.imagen }}">
+          {% if p.imagen == 'iot' %}⚡{% elif p.imagen == 'data' %}📊{% else %}🤖{% endif %}
+        </div>
+        <div class="project-body">
+          <h3>{{ p.titulo }}</h3>
+          <p>{{ p.descripcion }}</p>
+          <div class="tags">
+            {% for tag in p.tags %}
+            <span class="tag">{{ tag }}</span>
+            {% endfor %}
+          </div>
+          <a href="{{ p.github }}" target="_blank" class="project-link">
+            Ver en GitHub →
+          </a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="github-cta">
+      <a href="https://github.com/tu-usuario" target="_blank" class="btn-gold">
+        Ver todos los proyectos en GitHub
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ EQUIPO -->
+<section class="section" id="equipo">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Las personas detrás</span>
+      <h2>Nuestro Equipo</h2>
+    </div>
+    <div class="team-grid">
+      {% for m in equipo %}
+      <div class="team-card">
+        <div class="team-avatar">{{ m.nombre[0] }}</div>
+        <h3>{{ m.nombre }}</h3>
+        <span class="team-cargo">{{ m.cargo }}</span>
+        <p class="team-esp">{{ m.especialidad }}</p>
+        <a href="{{ m.github }}" target="_blank" class="team-github">
+          GitHub →
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ PRECIOS -->
+<section class="section section-navy" id="precios">
+  <div class="container">
+    <div class="section-head light">
+      <span class="eyebrow gold">Inversión</span>
+      <h2>Planes y Precios</h2>
+      <p>Precios en pesos chilenos. Sin letra chica.</p>
+    </div>
+    <div class="pricing-grid">
+      {% for plan in planes %}
+      <div class="pricing-card {% if plan.destacado %}pricing-featured{% endif %}">
+        {% if plan.destacado %}<span class="pricing-badge">Más popular</span>{% endif %}
+        <h3>{{ plan.nombre }}</h3>
+        <div class="pricing-price">
+          <span class="price-num">{{ plan.precio }}</span>
+          <span class="price-per">{{ plan.periodo }}</span>
+        </div>
+        <p class="pricing-desc">{{ plan.descripcion }}</p>
+        <ul class="pricing-features">
+          {% for f in plan.features %}
+          <li><span class="check">✓</span> {{ f }}</li>
+          {% endfor %}
+        </ul>
+        <a href="#contacto" class="{% if plan.destacado %}btn-gold{% else %}btn-outline{% endif %}">
+          {{ plan.cta }}
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ CONTACTO -->
+<section class="section" id="contacto">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Hablemos</span>
+      <h2>Contacto</h2>
+      <p>Cuéntanos tu proyecto y te respondemos en menos de 24 horas.</p>
+    </div>
+
+    {% if mensaje_enviado %}
+    <div class="alert-success">
+      ✅ ¡Gracias <strong>{{ nombre_contacto }}</strong>! Tu mensaje fue enviado. Te contactamos pronto.
+    </div>
+    {% endif %}
+
+    <div class="contact-wrap">
+      <form class="contact-form" method="POST" action="/contacto">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nombre</label>
+            <input type="text" name="nombre" placeholder="Tu nombre" required/>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" name="email" placeholder="tu@empresa.cl" required/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Empresa (opcional)</label>
+          <input type="text" name="empresa" placeholder="Nombre de tu empresa"/>
+        </div>
+        <div class="form-group">
+          <label>Mensaje</label>
+          <textarea name="mensaje" rows="5" placeholder="Cuéntanos tu proyecto o necesidad..." required></textarea>
+        </div>
+        <button type="submit" class="btn-primary w-full">Enviar mensaje →</button>
+      </form>
+      <div class="contact-info">
+        <h3>¿Por qué AndesTech?</h3>
+        <ul class="contact-list">
+          <li>🇨🇱 Empresa chilena, soporte en español</li>
+          <li>⚡ Respuesta en menos de 24 horas</li>
+          <li>🔒 Confidencialidad garantizada</li>
+          <li>🤝 Primera consulta sin costo</li>
+          <li>📍 Atención remota y presencial</li>
+        </ul>
+        <a href="https://github.com/tu-usuario" target="_blank" class="contact-github">
+          <span>🐙</span> Ver nuestro GitHub
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ FOOTER -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div>
+      <span class="nav-logo"><span class="logo-a">A</span>ndesTech</span>
+      <p class="footer-sub">Automatización · IA · Data Science<br/>Hecho en Chile 🇨🇱</p>
+    </div>
+    <div class="footer-links">
+      <a href="#servicios">Servicios</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#precios">Precios</a>
+      <a href="#contacto">Contacto</a>
+      <a href="https://github.com/tu-usuario" target="_blank">GitHub</a>
+    </div>
+  </div>
+  <div class="footer-copy">
+    © 2025 AndesTech SpA — Santiago, Chile
+  </div>
+</footer>
+
+<script src="/static/js/main.js"></script>
+</body>
+</html>
